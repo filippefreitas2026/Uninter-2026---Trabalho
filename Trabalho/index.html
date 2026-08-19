@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filippe Freitas | Portfólio</title>
+    <style>
+        /* ==========================================
+           VARIÁVEIS DE TEMA (ESCURO & CLARO)
+           ========================================== */
+        :root {
+            --bg-color: #05050a;
+            --surface-color: #0e0e16;
+            --primary-color: #00ffcc;
+            --secondary-color: #b000ff;
+            --text-color: #e0e0e6;
+            --text-muted: #94a3b8;
+            --border-color: rgba(0, 255, 204, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        body.light-theme {
+            --bg-color: #f0f4f8;
+            --surface-color: #ffffff;
+            --primary-color: #0066cc;
+            --secondary-color: #7928ca;
+            --text-color: #111827;
+            --text-muted: #4b5563;
+            --border-color: rgba(0, 102, 204, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Menu de Navegação Fixo */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-color);
+            opacity: 0.95;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+            letter-spacing: 2px;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 8px var(--primary-color);
+        }
+
+        #theme-toggle {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 0.5rem 0.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        #theme-toggle:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        main {
+            padding-top: 80px;
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 6rem 10% 4rem 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        h1, h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        h1 span, h2 span {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+        }
+
+        /* SEÇÃO 1: SOBRE MIM */
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .profile-glow-box {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto;
+            border-radius: 16px;
+            padding: 5px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.25);
+            transition: var(--transition);
+        }
+
+        .profile-glow-box:hover {
+            box-shadow: 0 0 45px rgba(0, 255, 204, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            filter: grayscale(10%) contrast(105%);
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .profile-glow-box:hover .profile-img {
+            transform: scale(1.03);
+            filter: grayscale(0%) brightness(1.05) contrast(100%);
+        }
+
+        .profile-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface-color);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+            white-space: nowrap;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .intro-text strong {
+            color: var(--primary-color);
+        }
+
+        .cards-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+        }
+
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* SEÇÃO 2: FORMAÇÃO */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .tl-container {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .tl-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bg-color);
+            border: 3px solid var(--primary-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .left { left: 0; }
+        .right { left: 50%; }
+        .right::after { left: -10px; }
+
+        .tl-content {
+            padding: 20px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .tl-content:hover {
+            border-color: var(--primary-color);
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2);
+        }
+
+        .tl-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* SEÇÃO 3: PORTFÓLIO */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .portfolio-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.25);
+        }
+
+        .portfolio-img-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-card:hover .portfolio-img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex-grow: 1;
+        }
+
+        .portfolio-body h3 {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        .btn-conhecer {
+            display: inline-block;
+            text-align: center;
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.6rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            margin-top: auto;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-conhecer:hover {
+            background: var(--primary-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* SEÇÃO 4: CONTATO */
+        #contato {
+            align-items: center;
+            text-align: center;
+        }
+
+        #contato p {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            width: 100%;
+            max-width: 600px;
+            background: var(--surface-color);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            text-align: left;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.9rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-color);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(0, 255, 204, 0.3);
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #05050a;
+            font-weight: bold;
+            padding: 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        button[type="submit"]:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--surface-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 35px rgba(0, 255, 204, 0.4);
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .modal-content p {
+            color: var(--text-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-btn {
+            background: var(--primary-color);
+            color: #05050a;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+        }
+
+        .modal-btn:hover {
+            box-shadow: 0 0 15px var(--primary-color);
+            opacity: 0.9;
+        }
+
+        /* RODAPÉ */
+        footer {
+            background: #030306;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 10% 1.5rem 10%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 2rem auto;
+            text-align: left;
+        }
+
+        .footer-col h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p, .footer-col ul {
+            font-size: 0.95rem;
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 900px) {
+            .sobre-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .profile-glow-box {
+                max-width: 280px;
+            }
+            .profile-img {
+                height: 340px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-color);
+                padding: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                text-align: center;
+            }
+            nav ul.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            h1 { font-size: 2rem; }
+            section { padding: 5rem 5% 3rem 5%; }
+            
+            .timeline::after { left: 31px; }
+            .tl-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .tl-container::after { left: 21px; }
+            .right { left: 0%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">FILIPPE FREITAS</div>
+        <div class="nav-controls">
+            <button id="theme-toggle" title="Alternar Tema Claro/Escuro">🌙</button>
+            <div class="menu-toggle" id="mobile-menu">☰</div>
+        </div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#sobre">Sobre Mim</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sobre">
+            <h1>Sobre <span>Mim</span></h1>
+            
+            <div class="sobre-grid">
+                <div class="profile-card-container">
+                    <div class="profile-glow-box">                        
+                        <img src="Folder/eu.png" alt="Freitas - Perfil" class="profile-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'">                     
+                    </div>
+                </div>
+
+                <div class="profile-info">
+                    <p class="intro-text">
+                        Olá! Sou <strong>Filippe Freitas</strong>, profissional atuante no setor imobiliário e entusiasta de tecnologias avançadas, ecossistemas SaaS e desenvolvimento web. Combinando visão analítica de mercado com inovação digital.
+                    </p>
+                    
+                    <div class="cards-wrapper">
+                        <div class="card">
+                            <h3>Perfil Profissional</h3>
+                            <p>Especialista em consultoria imobiliária de alto padrão e estruturação de soluções digitais corporativas (Cloud Teck).</p>
+                        </div>
+                        <div class="card">
+                            <h3>Hobbies & Interesses</h3>
+                            <p>Tecnologia, inteligência artificial, design futurista, leitura de tendências de mercado e automação de processos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="formacao">
+            <h1 style="text-align: center;">Minha <span>Formação</span></h1>
+            <p style="text-align: center; margin-bottom: 1rem;">Trajetória acadêmica voltada para a excelência técnica e expansão contínua de competências.</p>
+            
+            <div class="timeline">
+                <div class="tl-container left">
+                    <div class="tl-content">
+                        <h3>Engenharia de Software</h3>
+                        <p>Profissional especializado em SaaS para multi-mercados, trazendo inovações e soluções inteligentes para as empresas.</p>
+                    </div>
+                </div>
+                <div class="tl-container right">
+                    <div class="tl-content">
+                        <h3>TTI (Técnico em Transações Imobiliárias)</h3>
+                        <p>Credenciado sob CRECI 314354, com foco em negociações estratégicas de alto padrão e análises financeiras avançadas.</p>
+                    </div>
+                </div>
+                <div class="tl-container left">
+                    <div class="tl-content">
+                        <h3>Educação Física</h3>
+                        <p>Profissional especializado e voltado a atividades físicas e condicionamento físico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <h1>Meu <span>Portfólio</span></h1>
+            <p>Projetos desenvolvidos aplicando lógica de programação avançada, interfaces limpas e arquitetura escalável.</p>
+            
+            <div class="grid-container">
+                <div class="portfolio-card">
+                    <div class="portfolio-img-container">
+                        <img src="Folder/book.png" alt="Cloud Book" class="portfolio-img">
+                    </div>
+                    <div class="portfolio-body">
+                        <h3>Cloud Book</h3>
+                        <p>Plataforma interativa voltada para estudantes.</p>
+                        <a href="https://cloudbook.net.br/" target="_blank" class="btn-conhecer">Conhecer</a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-img-container">
+                        <img src="Folder/esl.png" alt="Cloud ESL" class="portfolio-img">
+                    </div>
+                    <div class="portfolio-body">
+                        <h3>Cloud ESL</h3>
+                        <p>Plataforma interativa voltada para professores de idiomas.</p>
+                        <a href="https://cloudteck.com.br/" target="_blank" class="btn-conhecer">Conhecer</a>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-img-container">
+                        <img src="Folder/broker.png" alt="Cloud Broker" class="portfolio-img">
+                    </div>
+                    <div class="portfolio-body">
+                        <h3>Cloud Broker</h3>
+                        <p>Plataforma interativa voltada para corretores de imóveis.</p>
+                        <a href="https://broker.appcloudteck.com/" target="_blank" class="btn-conhecer">Conhecer</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato">
+            <h1>Entre em <span>Contato</span></h1>
+            <p>Deixe sua mensagem que retorno em breve!</p>
+            
+            <form id="contact-form">
+                <div class="form-group">
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" placeholder="Digite seu nome completo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="text" id="email" placeholder="usuario@dominio.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="mensagem">Mensagem:</label>
+                    <textarea id="mensagem" rows="4" placeholder="Escreva sua mensagem..."></textarea>
+                </div>
+                
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-content">
+            <h3>Sucesso!</h3>
+            <p>Mensagem enviada com sucesso!</p>
+            <button class="modal-btn" id="close-modal">OK</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>FREITAS.SYS</h4>
+                <p>Consultoria imobiliária de alto padrão e desenvolvimento de soluções tecnológicas inovadoras.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#sobre">Sobre Mim</a></li>
+                    <li><a href="#formacao">Formação</a></li>
+                    <li><a href="#portfolio">Portfólio</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Conecte-se</h4>
+                <ul>
+                    <li><a href="https://github.com" target="_blank">GitHub</a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank">Instagram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Filippe Freitas. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navList.classList.toggle('active');
+        });
+
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+            });
+        });
+
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            if (document.body.classList.contains('light-theme')) {
+                themeToggleBtn.textContent = '☀️';
+            } else {
+                themeToggleBtn.textContent = '🌙';
+            }
+        });
+
+        const contactForm = document.getElementById('contact-form');
+        const successModal = document.getElementById('success-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const mensagem = document.getElementById('mensagem').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (nome === "" || email === "" || mensagem === "") {
+                alert("Por favor, preencha todos os campos antes de enviar.");
+                return;
+            }
+
+            if (!emailRegex.test(email)) {
+                alert("Por favor, informe um e-mail válido no formato: usuario@dominio.com");
+                document.getElementById('email').focus();
+                return;
+            }
+
+            contactForm.reset();
+            successModal.classList.add('active');
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            successModal.classList.remove('active');
+        });
+
+        successModal.addEventListener('click', (event) => {
+            if (event.target === successModal) {
+                successModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
